@@ -100,6 +100,14 @@ func main() {
 		default:
 			panic("Invalid RPC Name")
 		}
+	case "Otn":
+		switch *rpc {
+		case "getOcmRaw":
+			sc := spb.NewOtnServiceClient(conn)
+			getOcmRaw(sc, ctx)
+		default:
+			panic("Invalid RPC Name")
+		}
 	default:
 		panic("Invalid Module Name")
 	}
@@ -341,6 +349,25 @@ func clearNeighbors(sc spb.SonicServiceClient, ctx context.Context) {
 
     resp,err := sc.ClearNeighbors(ctx, req)
 
+    if err != nil {
+        panic(err.Error())
+    }
+    respstr, err := json.Marshal(resp)
+    if err != nil {
+        panic(err.Error())
+    }
+    fmt.Println(string(respstr))
+}
+
+func getOcmRaw(sc spb.OtnServiceClient, ctx context.Context) {
+    fmt.Println("Otn GetOcmRaw")
+    ctx = setUserCreds(ctx)
+    req := &spb.GetOcmRawRequest{
+        Input: &spb.GetOcmRawRequest_Input{},
+    }
+    json.Unmarshal([]byte(*args), req)
+
+    resp, err := sc.GetOcmRaw(ctx, req)
     if err != nil {
         panic(err.Error())
     }

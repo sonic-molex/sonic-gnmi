@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package gnoi.sonic;
+
+import "github.com/gogo/protobuf/gogoproto/gogo.proto";
+
+option (gogoproto.marshaler_all) = true;
+option (gogoproto.unmarshaler_all) = true;
+
+// OtnService defines RPCs for OTN (Optical Transport Network) operations.
+service OtnService {
+
+  // GetOcmRaw returns raw OCM (Optical Channel Monitor) spectrum data.
+  rpc GetOcmRaw(GetOcmRawRequest) returns (GetOcmRawResponse);
+
+}
+
+message GetOcmRawRequest {
+    message Input {
+        string port = 1;
+    }
+    Input input = 1 [(gogoproto.jsontag) = "openconfig-channel-monitor:input", (gogoproto.moretags) = "xml:\",comment\""];
+}
+
+message GetOcmRawResponse {
+    message Output {
+        uint32 length = 1;
+        string data = 2;
+        string status = 3;
+        string status_message = 4 [(gogoproto.jsontag) = "status-message", (gogoproto.moretags) = "xml:\",comment\""];
+    }
+    Output output = 1 [(gogoproto.jsontag) = "openconfig-channel-monitor:output", (gogoproto.moretags) = "xml:\",comment\""];
+}
