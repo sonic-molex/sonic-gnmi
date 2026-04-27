@@ -340,6 +340,7 @@ func registerAllServices(s *grpc.Server, srv *Server, fileSrv *FileServer,
 	}
 	if srv.config.EnableTranslibWrite {
 		spb_gnoi.RegisterSonicServiceServer(s, srv)
+		spb_gnoi.RegisterOtnServiceServer(s, srv)
 	}
 	spb_gnoi.RegisterDebugServer(s, srv)
 

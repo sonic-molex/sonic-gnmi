@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package gnoi.sonic;
+
+import "github.com/gogo/protobuf/gogoproto/gogo.proto";
+
+option (gogoproto.marshaler_all) = true;
+option (gogoproto.unmarshaler_all) = true;
+
+// OtnService defines RPCs for OTN (Optical Transport Network) operations.
+service OtnService {
+
+  // GetOcmRaw returns raw OCM (Optical Channel Monitor) spectrum data.
+  // The action is an augmented YANG action on sonic-channel-monitor OTN_OCM_LIST.
+  rpc GetOcmRaw(GetOcmRawRequest) returns (GetOcmRawResponse);
+
+}
+
+// GetOcmRawRequest carries the OCM instance name used to construct the YANG
+// action path:  openconfig-channel-monitor:channel-monitors/channel-monitor=OCM0-1/sonic-oc-action-ext:get-ocm-raw
+message GetOcmRawRequest {
+    string name = 1;
+}
+
+message GetOcmRawResponse {
+    message Output {
+        uint32 length = 1;
+        string data = 2;
+        string status = 3;
+        string status_message = 4 [(gogoproto.jsontag) = "status-message", (gogoproto.moretags) = "xml:\",comment\""];
+    }
+    Output output = 1 [(gogoproto.jsontag) = "sonic-oc-action-ext:output", (gogoproto.moretags) = "xml:\",comment\""];
+}

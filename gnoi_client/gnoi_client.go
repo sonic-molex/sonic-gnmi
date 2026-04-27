@@ -13,6 +13,7 @@ import (
 	"github.com/sonic-net/sonic-gnmi/gnoi_client/file"
 	gnoi_healthz "github.com/sonic-net/sonic-gnmi/gnoi_client/healthz"
 	gnoi_os "github.com/sonic-net/sonic-gnmi/gnoi_client/os" // So it does not collide with os.
+	"github.com/sonic-net/sonic-gnmi/gnoi_client/otn"
 	"github.com/sonic-net/sonic-gnmi/gnoi_client/sonic"
 	"github.com/sonic-net/sonic-gnmi/gnoi_client/system"
 	"google.golang.org/grpc"
@@ -126,6 +127,13 @@ func main() {
 		switch *config.Rpc {
 		case "Deploy":
 			containerz.Deploy(conn, ctx)
+		default:
+			panic("Invalid RPC Name")
+		}
+	case "Otn":
+		switch *config.Rpc {
+		case "getOcmRaw":
+			otn.GetOcmRaw(conn, ctx)
 		default:
 			panic("Invalid RPC Name")
 		}
